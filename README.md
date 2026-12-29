@@ -64,7 +64,7 @@ Be sure to add your username and token to your `.env` file.
 The service file assumes that you are running this listener on a server
 that has a user named `bot`. The application runs from `/srv/hook` which
 itself owned by `bot`. Don't forget to create a venv and install the
-requirements.
+requirements. Python 3.11 or newer is required.
 
 For example
 
@@ -81,4 +81,14 @@ chown -R bot:bot /srv/hook
 systemctl enable hook.service
 systemctl start hook.service
 systemctl status hook.service
+```
+
+## Updating Dependencies
+
+Direct dependencies are listed in `requirements.in`. `requirements.txt` is a
+generated lock file that pins every package by version and hash, so don't edit
+it by hand. To update it, install [uv](https://docs.astral.sh/uv/) and run
+
+```
+uv pip compile --universal --python-version 3.11 --generate-hashes --upgrade requirements.in -o requirements.txt
 ```
